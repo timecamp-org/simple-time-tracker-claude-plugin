@@ -52,9 +52,9 @@ id,date,start,end,duration_seconds,duration_hours,task_id,task_level_1,task_leve
 - A row with an empty `end` is the running timer.
 - `date` is the day of `start`. `start` and `end` are ISO 8601 times with the UTC offset.
 - The `task_level_N` columns follow the deepest task. When you rename or move a task, Claude updates the names in all rows.
-- The file is UTF-8 with a byte order mark, so Excel shows all letters correctly.
+- The file is UTF-8. To open it in Excel with all letters correct, use Data > From Text/CSV.
 - You can add your own columns, such as `billable`. The plugin keeps them.
-- You can edit `tasks.json` by hand. Then ask Claude to "sync the time tracker" to update the names in the CSV.
+- You can edit both files by hand. After you rename tasks in `tasks.json`, ask Claude to update the task names in the CSV.
 
 Reports that you save go to a file that you name, for example `reports/2026-12.csv` in the data folder.
 
@@ -68,37 +68,27 @@ Times use your computer's time zone. If Claude runs in a sandbox that uses UTC, 
 
 ## How it works
 
-The plugin has one skill, `time-tracker`, and one script, `skills/time-tracker/scripts/time_tracker.py`. Claude runs the script with Python 3.9 or later. The script uses only the Python standard library.
+The plugin is one skill, `time-tracker`, in Markdown. It has no scripts, no MCP servers and no hooks. The skill tells Claude the file format and the rules, and Claude reads and changes the files with its own file tools. For reports and for changes to many rows, Claude uses its own code tool when it has one.
 
-- It reads and writes only `tasks.json` and `time-entries.csv` in the data folder, and report files that you ask for.
-- It writes each file to a temporary file first and then replaces the old file, so a failed write does not damage your data.
-- It refuses entries that overlap other entries, unless you confirm that you want both.
-- It keeps one timer running at a time. Starting a new timer stops the running one.
-- It refuses task names that are not unique at their level, so that a task path always points to one task.
-
-You can also run the script yourself:
-
-```bash
-python3 skills/time-tracker/scripts/time_tracker.py --help
-python3 skills/time-tracker/scripts/time_tracker.py start "Client A / Website"
-python3 skills/time-tracker/scripts/time_tracker.py report --period this-week --group-by date,task --depth 1
-```
+- Claude reads and writes only `tasks.json` and `time-entries.csv` in the data folder, and report files that you ask for.
+- Claude gets the current time from your computer, not from a guess.
+- One timer runs at a time. Starting a new timer stops the running one.
+- Claude checks for overlapping entries before it writes and asks you what to do.
+- Task names are unique at their level, so a task path always points to one task.
+- Claude asks before it deletes an entry or a task.
 
 ## Privacy
 
 - The plugin has no MCP servers, no hooks and no network access. It sends no data anywhere.
 - It records only the time that you give Claude about your own work. It does not watch your apps, your screen or other people.
-- Your time entries stay in your files. Claude sees the command results in the conversation, as with any other file that you work on with Claude.
+- Your time entries stay in your files. Claude reads them in the conversation, as with any other file that you work on with Claude.
 
 ## Development
 
 ```bash
-python3 -m unittest discover -s tests -v
 claude plugin validate .
 claude --plugin-dir .
 ```
-
-The `tests` folder and the GitHub workflow are for development only. The plugin does not run them.
 
 ## Support
 
