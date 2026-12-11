@@ -32,8 +32,6 @@ VERSION = "1.0.0"
 
 TASKS_FILE = "tasks.json"
 ENTRIES_FILE = "time-entries.csv"
-DIR_ENV = "SIMPLE_TIME_TRACKER_DIR"
-TZ_ENV = "SIMPLE_TIME_TRACKER_TZ"
 DEFAULT_DIR = os.path.join("~", "time-tracker")
 
 LEVEL_PREFIX = "task_level_"
@@ -1290,12 +1288,12 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument(
         "--dir",
         default=argparse.SUPPRESS,
-        help=f"data folder (default: ${DIR_ENV}, else {DEFAULT_DIR})",
+        help=f"data folder (default: {DEFAULT_DIR})",
     )
     common.add_argument(
         "--tz",
         default=argparse.SUPPRESS,
-        help=f"time zone such as Europe/Warsaw or +01:00 (default: ${TZ_ENV}, else the computer's zone)",
+        help="time zone such as Europe/Warsaw or +01:00 (default: the computer's zone)",
     )
 
     parser = argparse.ArgumentParser(
@@ -1420,8 +1418,8 @@ def main(argv: Sequence[str] | None = None, now: datetime | None = None) -> int:
                 reconfigure(encoding="utf-8")
     args = build_parser().parse_args(argv)
     try:
-        clock = Clock(getattr(args, "tz", None) or os.environ.get(TZ_ENV) or None, now=now)
-        folder = getattr(args, "dir", None) or os.environ.get(DIR_ENV) or DEFAULT_DIR
+        clock = Clock(getattr(args, "tz", None), now=now)
+        folder = getattr(args, "dir", None) or DEFAULT_DIR
         args.func(args, Store(folder, clock))
         return 0
     except TrackerError as exc:

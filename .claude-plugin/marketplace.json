@@ -1,8 +1,7 @@
 {
   "name": "simple-time-tracker",
   "owner": {
-    "name": "TimeCamp SA",
-    "url": "https://www.timecamp.com"
+    "name": "TimeCamp SA"
   },
   "metadata": {
     "description": "Simple Time Tracker for Claude: track your own time in local tasks.json and time-entries.csv files."

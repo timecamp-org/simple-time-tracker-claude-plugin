@@ -60,11 +60,11 @@ Reports that you save go to a file that you name, for example `reports/2026-12.c
 
 ## Where the files are
 
-- **Claude Code:** in `~/time-tracker` by default. To use another folder, set `SIMPLE_TIME_TRACKER_DIR` in your Claude Code settings, for example `"env": {"SIMPLE_TIME_TRACKER_DIR": "/Users/you/Documents/time"}` in `~/.claude/settings.json`. You can also name a folder in your request.
+- **Claude Code:** in `~/time-tracker` by default. To use another folder, name it in your request, or add a line such as `Simple Time Tracker folder: ~/Documents/time` to your `~/.claude/CLAUDE.md`.
 - **Cowork:** in a folder that you connect to the task. Claude uses a `time-tracker` folder in it.
 - **Claude chat:** a chat does not keep files between conversations. Upload your `tasks.json` and `time-entries.csv` at the start, and download the updated files that Claude gives back. This needs code execution turned on.
 
-Times use your computer's time zone. If Claude runs in a sandbox that uses UTC, tell Claude your time zone once, for example "I am in Europe/Warsaw".
+Times use your computer's time zone. If Claude runs in a sandbox that uses UTC, tell Claude your time zone, for example "I am in Europe/Warsaw", or add it to your instructions for Claude.
 
 ## How it works
 

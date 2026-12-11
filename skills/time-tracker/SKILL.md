@@ -14,8 +14,8 @@ Always change the files with the script `scripts/time_tracker.py` in this skill'
 
 ## 1. Find the data folder
 
-- The user named a folder: use it with `--dir`.
-- On the user's own computer (Claude Code): leave out `--dir`. The script uses `$SIMPLE_TIME_TRACKER_DIR`, else `~/time-tracker`.
+- The user named a folder in the request or in their instructions (for example a line in CLAUDE.md such as `Simple Time Tracker folder: ~/Documents/time`): use it with `--dir`.
+- On the user's own computer (Claude Code) with no folder named: leave out `--dir`. The script uses `~/time-tracker`.
 - In Cowork: the session's home folder is not kept. Use a folder that the user connected, as `--dir "<connected folder>/time-tracker"`. If no folder is connected, ask the user to connect one.
 - In a chat without a lasting folder: tell the user that the chat does not keep files between conversations. Ask them to upload `tasks.json` and `time-entries.csv` if they have them. Work in a folder in your sandbox and give both files back as downloads after each change.
 
@@ -29,7 +29,7 @@ python3 "<this skill's folder>/scripts/time_tracker.py" [--dir DATA_FOLDER] [--t
 
 - Run each command as one plain `python3` call with the full path of the script. Do not use shell variables, `cd`, or `&&` chains. Then the user can allow the command once, and permission rules such as `Bash(python3:*)` match it.
 - It needs Python 3.9 or later and no packages. On Windows, use `python` if `python3` is not found.
-- Time zone: the script uses the computer's zone. If `init` shows UTC but the user lives elsewhere (common in sandboxes), add `--tz` with their zone, such as `--tz Europe/Warsaw` or `--tz +01:00`. If you do not know their zone, ask once.
+- Time zone: the script uses the computer's zone. If the user's instructions name a zone, or `init` shows UTC but the user lives elsewhere (common in sandboxes), add `--tz` with their zone to every command, such as `--tz Europe/Warsaw` or `--tz +01:00`. If you do not know their zone, ask once.
 - The script prints one line per change, or `Error: ...` and exits with code 1. Errors tell you what to do next.
 
 ## 3. Commands

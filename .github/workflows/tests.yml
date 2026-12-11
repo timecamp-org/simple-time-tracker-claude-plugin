@@ -31,5 +31,7 @@ jobs:
       - uses: astral-sh/ruff-action@v3
         with:
           version: "0.17.7"
-      - run: ruff check .
-      - run: ruff format --check .
+      # Settings are here, not in a ruff.toml file: the Claude plugin
+      # directory accepts only Markdown, text, JSON, YAML and images.
+      - run: ruff check --target-version py39 --line-length 110 --select E,F,W,B,UP,SIM,I .
+      - run: ruff format --check --target-version py39 --line-length 110 .
