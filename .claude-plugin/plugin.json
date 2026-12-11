@@ -1,0 +1,26 @@
+{
+  "name": "simple-time-tracker",
+  "displayName": "Simple Time Tracker",
+  "version": "1.0.0",
+  "description": "Track your own time in plain local files: start and stop a timer, log time entries, keep a task tree in tasks.json, and get reports by task, day, week or month as a table, CSV or JSON. No account and no network.",
+  "author": {
+    "name": "TimeCamp SA",
+    "url": "https://www.timecamp.com"
+  },
+  "homepage": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin",
+  "repository": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "time tracking",
+    "timer",
+    "timesheet",
+    "csv",
+    "json",
+    "reports",
+    "productivity",
+    "local files"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin#readme",
+  "supportUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin/issues"
+}
