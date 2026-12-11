@@ -22,5 +22,6 @@
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin#readme",
-  "supportUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin/issues"
+  "supportUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin/issues",
+  "privacyPolicyUrl": "https://github.com/timecamp-org/simple-time-tracker-claude-plugin#privacy"
 }

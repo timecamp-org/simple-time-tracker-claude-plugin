@@ -79,9 +79,12 @@ The plugin is one skill, `time-tracker`, in Markdown. It has no scripts, no MCP 
 
 ## Privacy
 
-- The plugin has no MCP servers, no hooks and no network access. It sends no data anywhere.
-- It records only the time that you give Claude about your own work. It does not watch your apps, your screen or other people.
-- Your time entries stay in your files. Claude reads them in the conversation, as with any other file that you work on with Claude.
+- **What it stores:** the tasks and time entries that you give Claude: task names, start and end times, and notes. Task names and notes can hold names of clients or people if you write them.
+- **Where:** only in `tasks.json`, `time-entries.csv` and the report files that you ask for, in a folder that you choose.
+- **What it sends:** nothing. The plugin has no MCP servers, no hooks, no scripts and no network access. TimeCamp SA does not receive any data from it.
+- **What it records:** only the time that you give Claude about your own work. It does not watch your apps, your screen or other people.
+- **Claude:** Claude reads the files in the conversation, as with any other file that you work on with Claude. The privacy terms of your Claude plan apply to that conversation.
+- **Delete your data:** delete the data folder.
 
 ## Development
 
