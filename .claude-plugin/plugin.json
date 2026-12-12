@@ -1,7 +1,7 @@
 {
   "name": "simple-time-tracker",
   "displayName": "Simple Time Tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Track your own time in plain local files: start and stop a timer, log time entries, keep a task tree in tasks.json, and get reports by task, day, week or month as a table, CSV or JSON. No account and no network.",
   "author": {
     "name": "TimeCamp SA",

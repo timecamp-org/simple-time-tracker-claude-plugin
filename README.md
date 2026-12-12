@@ -10,10 +10,9 @@ No account. No server. The plugin does not connect to the network.
 - **Claude Code, from GitHub:**
 
   ```text
-  /plugin install simple-time-tracker --marketplace timecamp-org/simple-time-tracker-claude-plugin
+  /plugin marketplace add timecamp-org/simple-time-tracker-claude-plugin
+  /plugin install simple-time-tracker@simple-time-tracker
   ```
-
-  On Claude Code versions before 2.1.275, run `/plugin marketplace add timecamp-org/simple-time-tracker-claude-plugin` and then `/plugin install simple-time-tracker@simple-time-tracker`.
 
 ## What you can ask
 
@@ -60,7 +59,7 @@ Reports that you save go to a file that you name, for example `reports/2026-12.c
 
 ## Where the files are
 
-- **Claude Code:** in `~/time-tracker` by default. To use another folder, name it in your request, or add a line such as `Simple Time Tracker folder: ~/Documents/time` to your `~/.claude/CLAUDE.md`.
+- **Claude Code:** in `~/time-tracker` by default. To use another folder, name it in your request, or add a line such as `Simple Time Tracker folder: ~/Documents/time` to your personal instructions for Claude.
 - **Cowork:** in a folder that you connect to the task. Claude uses a `time-tracker` folder in it.
 - **Claude chat:** a chat does not keep files between conversations. Upload your `tasks.json` and `time-entries.csv` at the start, and download the updated files that Claude gives back. This needs code execution turned on.
 
@@ -68,7 +67,7 @@ Times use your computer's time zone. If Claude runs in a sandbox that uses UTC, 
 
 ## How it works
 
-The plugin is one skill, `time-tracker`, in Markdown. It has no scripts, no MCP servers and no hooks. The skill tells Claude the file format and the rules, and Claude reads and changes the files with its own file tools. For reports and for changes to many rows, Claude uses its own code tool when it has one.
+The plugin is one skill, `time-tracker`, in Markdown. It has no code: no scripts and no servers. The skill tells Claude the file format and the rules, and Claude reads and changes the files with its own file tools. For reports and for changes to many rows, Claude uses its own code tool when it has one.
 
 - Claude reads and writes only `tasks.json` and `time-entries.csv` in the data folder, and report files that you ask for.
 - Claude gets the current time from your computer, not from a guess.
@@ -81,17 +80,14 @@ The plugin is one skill, `time-tracker`, in Markdown. It has no scripts, no MCP 
 
 - **What it stores:** the tasks and time entries that you give Claude: task names, start and end times, and notes. Task names and notes can hold names of clients or people if you write them.
 - **Where:** only in `tasks.json`, `time-entries.csv` and the report files that you ask for, in a folder that you choose.
-- **What it sends:** nothing. The plugin has no MCP servers, no hooks, no scripts and no network access. TimeCamp SA does not receive any data from it.
+- **What it sends:** nothing. The plugin has no code, no servers and no network access. TimeCamp SA does not receive any data from it.
 - **What it records:** only the time that you give Claude about your own work. It does not watch your apps, your screen or other people.
 - **Claude:** Claude reads the files in the conversation, as with any other file that you work on with Claude. The privacy terms of your Claude plan apply to that conversation.
 - **Delete your data:** delete the data folder.
 
 ## Development
 
-```bash
-claude plugin validate .
-claude --plugin-dir .
-```
+To test a change, validate this folder with the Claude Code plugin validator, then load the folder as a local plugin in Claude Code. The [Claude Code plugin docs](https://code.claude.com/docs/en/plugins) show both steps.
 
 ## Support
 

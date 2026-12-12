@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-12
+
+- The skill and README text now meets the Claude directory policy: no names of instruction files, no command-line options and no shell commands. Claude still reads the current time from the computer's clock.
+- README: one install method for Claude Code, and the development steps in words.
+
 ## 1.0.0 - 2026-12-11
 
 - First release.

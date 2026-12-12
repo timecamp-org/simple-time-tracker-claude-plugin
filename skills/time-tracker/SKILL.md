@@ -12,7 +12,7 @@ The user's time is in two plain files in one data folder. You read and change th
 
 ## 1. Find the data folder
 
-- The user named a folder in the request or in their instructions (for example a line in CLAUDE.md such as `Simple Time Tracker folder: ~/Documents/time`): use it.
+- The user named a folder in the request or in their instructions for Claude (for example a line such as `Simple Time Tracker folder: ~/Documents/time`): use it.
 - On the user's own computer (Claude Code) with no folder named: use `~/time-tracker`.
 - In Cowork: the session's home folder is not kept. Use `time-tracker` in a folder that the user connected. If no folder is connected, ask the user to connect one.
 - In a chat without a lasting folder: tell the user that the chat does not keep files between conversations. Ask them to upload `tasks.json` and `time-entries.csv` if they have them. Work on copies and give both files back as downloads after each change.
@@ -57,7 +57,7 @@ id,date,start,end,duration_seconds,duration_hours,task_id,task_level_1,task_leve
 
 ## 3. Current time and time zone
 
-- Every time you need "now", get it from the computer. Do not guess. In a shell, run `date +%Y-%m-%dT%H:%M:%S%z` (in Windows PowerShell, `Get-Date -Format "yyyy-MM-ddTHH:mm:sszzz"`), and write the offset as `+01:00`.
+- Every time you need "now", read the local date, time and UTC offset from the computer's clock. Do not guess. Write the offset as `+01:00`.
 - Write all times in the user's time zone. If the computer uses UTC but the user lives elsewhere (common in sandboxes), change the times to the user's zone. Use the zone from the user's instructions, or ask once.
 - Change words such as "yesterday at 3 pm" or "Monday" to a full date and time. Weeks start on Monday.
 
@@ -95,7 +95,7 @@ Read both files again before each change, because the user can edit them.
 ## 7. Write the files safely
 
 - For a change to one row, change only that row and keep the other lines as they are.
-- For a change to many rows (rename, move, a new level column), write the whole file again. If you can run code, use a CSV library (such as Python's `csv` module) instead of editing the text by hand.
+- For a change to many rows (rename, move, a new level column), write the whole file again. If you can run code, use a CSV library instead of editing the text by hand.
 - Do not remove rows, columns or tasks that the user did not ask you to remove.
 - After a change, read the changed lines again and check them against the rules in section 2.
 
